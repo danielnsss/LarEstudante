@@ -88,9 +88,42 @@ function obterComodidades(republica) {
 }
 
 
+function obterImagens(republica) {
+    if (!Array.isArray(republica.imagens)) {
+        return [];
+    }
+
+    return republica.imagens
+        .map(item => item?.url)
+        .filter(Boolean);
+}
+
+
+function criarImagemPrincipal(republica) {
+    const [principal] = obterImagens(republica);
+
+    if (!principal) {
+        const vazio = document.createElement("div");
+        vazio.className = "cartao-sem-imagem";
+        vazio.textContent = "Sem foto";
+        return vazio;
+    }
+
+    const imagem = document.createElement("img");
+    imagem.className = "cartao-imagem";
+    imagem.src = principal;
+    imagem.alt = `Foto de ${republica.titulo ?? "república"}`;
+    imagem.loading = "lazy";
+
+    return imagem;
+}
+
+
 function criarCartao(republica) {
     const cartao = document.createElement("article");
     cartao.className = "cartao";
+
+    cartao.appendChild(criarImagemPrincipal(republica));
 
     adicionarTexto(
         cartao,
@@ -135,6 +168,14 @@ function criarCartao(republica) {
             ? `Comodidades: ${comodidades.join(", ")}`
             : "Comodidades: não informadas"
     );
+
+    if (Number.isInteger(republica.id)) {
+        const link = document.createElement("a");
+        link.className = "cartao-link";
+        link.href = `./detalhes.html?id=${republica.id}`;
+        link.textContent = "Ver detalhes";
+        cartao.appendChild(link);
+    }
 
     return cartao;
 }

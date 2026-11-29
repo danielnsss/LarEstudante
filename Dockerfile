@@ -5,6 +5,7 @@ WORKDIR /code
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV UPLOAD_DIR=/code/uploads
 
 COPY requirements.txt .
 
@@ -12,5 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ app/
 COPY frontend/ frontend/
+
+RUN mkdir -p /code/uploads
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

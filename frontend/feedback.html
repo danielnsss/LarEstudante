@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback — LarEstudante</title>
+
+    <link rel="stylesheet" href="./css/style.css?v=5">
+
+    <script type="module" src="./js/feedback.js"></script>
+    <script type="module" src="./js/navegacao.js"></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container barra-superior">
+            <a class="marca" href="./">
+                <span class="marca-icone">⌂</span>
+                Lar<span>Estudante</span>
+            </a>
+
+            <div class="acoes-topo">
+                <a class="link-inicio" href="./">Início</a>
+
+                <a class="link-inicio" href="./explorar.html">
+                    Explorar
+                </a>
+
+                <nav
+                    id="menu-usuario"
+                    class="menu-usuario"
+                    aria-label="Navegação principal">
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container feedback-pagina">
+        <section class="feedback-apresentacao">
+            <p class="etiqueta">SUA OPINIÃO</p>
+
+            <h1>Feedback sobre a plataforma</h1>
+
+            <p>
+                Envie sugestões, elogios ou relatos de problemas
+                sobre o uso do LarEstudante.
+            </p>
+        </section>
+
+        <section id="aviso-acesso" class="feedback-painel" hidden>
+            <h2>Entre para enviar feedback</h2>
+
+            <p id="texto-acesso" role="status"></p>
+
+            <a class="gestao-link-login" href="./login.html">
+                Ir para o login
+            </a>
+        </section>
+
+        <div id="conteudo-feedback" class="feedback-layout" hidden>
+            <section class="feedback-painel">
+                <h2>Enviar feedback</h2>
+
+                <form id="form-feedback" class="form-feedback">
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="sugestao">Sugestão</option>
+                            <option value="problema">Problema</option>
+                            <option value="elogio">Elogio</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            rows="6"
+                            minlength="10"
+                            maxlength="1000"
+                            placeholder="Conte o que você pensa (mínimo de 10 caracteres)"
+                            required></textarea>
+
+                        <small id="contador-mensagem" class="ajuda-campo">
+                            0/1000 caracteres
+                        </small>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="botao-enviar"
+                        class="botao-primario">
+                        Enviar feedback
+                    </button>
+                </form>
+
+                <p
+                    id="mensagem-feedback"
+                    class="mensagem-form"
+                    role="status"
+                    aria-live="polite"></p>
+            </section>
+
+            <section class="feedback-painel">
+                <h2>Meus feedbacks</h2>
+
+                <p
+                    id="estado-lista"
+                    class="mensagem"
+                    role="status"
+                    aria-live="polite">
+                    Carregando seus feedbacks...
+                </p>
+
+                <div id="lista-feedbacks" class="feedback-lista"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        LarEstudante — Plataforma de moradia estudantil
+    </footer>
+</body>
+</html>

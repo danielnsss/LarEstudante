@@ -2,6 +2,7 @@
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core import storage
 from app.core.exceptions import (
     RepublicaNaoEncontradaError,
     PermissaoNegadaError,
@@ -124,7 +125,12 @@ def remover_republica(
         usuario
     )
 
+    caminhos = [imagem.caminho for imagem in republica.imagens]
+
     repository.excluir_republica(
         db,
         republica
     )
+
+    for caminho in caminhos:
+        storage.remover_arquivo(caminho)

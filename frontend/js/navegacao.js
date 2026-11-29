@@ -60,6 +60,7 @@ async function renderizarNavegacao() {
     indicador.textContent = "Sessão iniciada";
 
     menu.append(
+        criarLink("Feedback", "./feedback.html"),
         indicador,
         criarBotaoSair()
     );

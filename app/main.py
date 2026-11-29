@@ -5,14 +5,21 @@ from fastapi.responses import JSONResponse
 from app.core.exceptions import (
     RepublicaNaoEncontradaError,
     PermissaoNegadaError,
-    ConflitoPersistenciaError
+    ConflitoPersistenciaError,
+    ImagemNaoEncontradaError,
+    ImagemInvalidaError,
+    ImagemGrandeDemaisError,
+    LimiteImagensError
 )
 
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.modules.usuarios import models as usuarios_models
 from app.modules.republicas import models as republicas_models
+from app.modules.imagens import models as imagens_models
+from app.modules.feedbacks import models as feedbacks_models
 from app.api.router import api_router
 from app.database.session import engine
 
@@ -80,6 +87,24 @@ async def tratar_conflito_persistencia(
         status_code=409,
         content={"detail": str(erro)}
     )
+
+
+def registrar_erro(classe_erro, codigo_http):
+    async def tratar(request: Request, erro: Exception):
+        return JSONResponse(
+            status_code=codigo_http,
+            content={"detail": str(erro)}
+        )
+
+    app.add_exception_handler(classe_erro, tratar)
+
+
+registrar_erro(ImagemNaoEncontradaError, 404)
+registrar_erro(ImagemInvalidaError, 415)
+registrar_erro(ImagemGrandeDemaisError, 413)
+registrar_erro(LimiteImagensError, 409)
+
+
 app.mount(
     "/web",
     StaticFiles(directory="frontend", html=True),
