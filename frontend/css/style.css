@@ -913,3 +913,44 @@ h1 {
         font-size: 24px;
     }
 }
+
+#chat[hidden],
+#form-chat[hidden] {
+    display: none;
+}
+
+#conversas-chat {
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.chat-historico {
+    list-style: none;
+    padding: 0;
+    max-height: 25rem;
+    overflow-y: auto;
+}
+
+.chat-historico li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #dce3e6;
+}
+
+.chat-historico p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0.25rem 0 0;
+}
+
+@media (max-width: 580px) {
+    .barra-superior,
+    .acoes-topo,
+    .menu-usuario {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .barra-superior {
+        padding-block: 12px;
+    }
+}
