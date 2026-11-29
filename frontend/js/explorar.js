@@ -1,3 +1,5 @@
+import { consultarPerfil, obterToken } from "./autenticacao.js";
+
 
 const formulario = document.getElementById("form-filtros");
 const grade = document.getElementById("grade-resultados");
@@ -12,6 +14,8 @@ const formatadorPreco = new Intl.NumberFormat("pt-BR", {
 });
 
 let controladorAtual = null;
+const token = obterToken();
+const perfilAtual = token ? consultarPerfil(token).catch(() => null) : Promise.resolve(null);
 
 
 function montarParametros() {
@@ -88,7 +92,7 @@ function obterComodidades(republica) {
 }
 
 
-function criarCartao(republica) {
+function criarCartao(republica, perfil) {
     const cartao = document.createElement("article");
     cartao.className = "cartao";
 
@@ -136,11 +140,18 @@ function criarCartao(republica) {
             : "Comodidades: não informadas"
     );
 
+    if (!perfil || perfil.tipo === "estudante") {
+        const contato = document.createElement("a");
+        contato.href = perfil ? `./mensagens.html?republica=${republica.id}` : "./login.html";
+        contato.textContent = perfil ? "Conversar com o locador" : "Entre para conversar";
+        cartao.appendChild(contato);
+    }
+
     return cartao;
 }
 
 
-function apresentarResultados(republicas) {
+function apresentarResultados(republicas, perfil) {
     grade.replaceChildren();
 
     if (republicas.length === 0) {
@@ -154,7 +165,7 @@ function apresentarResultados(republicas) {
     const fragmento = document.createDocumentFragment();
 
     for (const republica of republicas) {
-        fragmento.appendChild(criarCartao(republica));
+        fragmento.appendChild(criarCartao(republica, perfil));
     }
 
     grade.appendChild(fragmento);
@@ -201,7 +212,10 @@ async function buscarRepublicas() {
             throw new Error("Resposta inesperada da API.");
         }
 
-        apresentarResultados(dados);
+        const perfil = await perfilAtual;
+        if (!sinal.aborted) {
+            apresentarResultados(dados, perfil);
+        }
 
     } catch (erro) {
         if (erro.name === "AbortError") {
