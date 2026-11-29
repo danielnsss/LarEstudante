@@ -17,9 +17,12 @@ from app.modules.busca.router import (
     router as busca_router
 )
 
+from app.modules.conversas.router import router as conversas_router
+
 api_router = APIRouter()
 
 api_router.include_router(autenticacao_router)
 api_router.include_router(usuarios_router)
 api_router.include_router(republicas_router)
 api_router.include_router(busca_router)
+api_router.include_router(conversas_router)
