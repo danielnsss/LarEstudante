@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens — LarEstudante</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/navegacao.js"></script>
+    <script type="module" src="./js/mensagens.js"></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container barra-superior">
+            <a class="marca" href="./">
+                <span class="marca-icone">⌂</span>
+                Lar<span>Estudante</span>
+            </a>
+            <div class="acoes-topo">
+                <a class="link-inicio" href="./explorar.html">Explorar repúblicas</a>
+                <nav id="menu-usuario" class="menu-usuario" aria-label="Navegação principal"></nav>
+            </div>
+        </div>
+    </header>
+    <main class="container explorar-pagina">
+        <h1>Mensagens</h1>
+        <p id="estado-chat" role="status">Carregando conversas…</p>
+        <a id="entrar-chat" href="./login.html" hidden>Entrar</a>
+        <div class="explorar-layout" id="chat" hidden>
+            <aside class="explorar-painel">
+                <h2>Conversas</h2>
+                <div class="campo">
+                    <label for="conversas-chat">Selecione uma conversa</label>
+                    <select id="conversas-chat"></select>
+                </div>
+                <button type="button" class="botao-secundario" id="atualizar-chat">Atualizar</button>
+            </aside>
+            <section class="cartao">
+                <h2 id="titulo-chat">Histórico</h2>
+                <ol class="chat-historico" id="historico-chat" aria-label="Histórico de mensagens"></ol>
+                <form id="form-chat" class="form-gestao" hidden>
+                    <div class="campo">
+                        <label for="mensagem-chat">Mensagem</label>
+                        <textarea id="mensagem-chat" rows="3" required maxlength="2000"></textarea>
+                    </div>
+                    <button type="submit" class="botao-primario">Enviar</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
