@@ -7,11 +7,7 @@ import {
 
 const formulario = document.getElementById("form-login");
 const mensagem = document.getElementById("mensagem-login");
-
 const botao = formulario.querySelector('button[type="submit"]');
-
-const linkSucesso =
-    document.getElementById("link-sucesso-login");
 
 
 function mostrarMensagem(texto, tipo) {
@@ -43,32 +39,32 @@ formulario.addEventListener("submit", async evento => {
             resposta.access_token
         );
 
+        let destino;
+
+        if (perfil?.tipo === "estudante") {
+            destino = "./explorar.html";
+
+        } else if (perfil?.tipo === "locador") {
+            destino = "./minhas-republicas.html";
+
+        } else {
+            throw new Error(
+                "Perfil de usuário não reconhecido."
+            );
+        }
+
         guardarToken(resposta.access_token);
 
         document.dispatchEvent(
             new Event("larestudante:sessao")
         );
 
-        if (perfil.tipo === "locador") {
-            window.location.assign("./minhas-republicas.html");
-            return;
-        }
-
-        mostrarMensagem(
-            `Bem-vindo(a), ${perfil.nome}! Perfil: ${perfil.tipo}.`,
-            "sucesso"
-        );
-
-        formulario.reset();
-        formulario.hidden = true;
-
-        linkSucesso.href = "./";
-        linkSucesso.textContent = "Ir para a página inicial";
-        linkSucesso.hidden = false;
+        window.location.replace(destino);
+        return;
 
     } catch (erro) {
         mostrarMensagem(
-            erro.message,
+            erro.message || "Não foi possível realizar o login.",
             "erro"
         );
 
