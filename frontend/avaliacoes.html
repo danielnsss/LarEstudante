@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avaliações — LarEstudante</title>
+    <link rel="stylesheet" href="./css/style.css?v=4">
+    <script type="module" src="./js/navegacao.js"></script>
+    <script type="module" src="./js/avaliacoes.js"></script>
+    <link rel="stylesheet" href="./css/avaliacoes.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container barra-superior">
+            <a class="marca" href="./">Lar<span>Estudante</span></a>
+            <div class="acoes-topo">
+                <a class="link-inicio" href="./">Início</a>
+                <nav id="menu-usuario" class="menu-usuario" aria-label="Menu do usuário"></nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container gestao-pagina">
+        <h1>Avaliações</h1>
+        <p id="sessao" role="status">Consultando seu perfil…</p>
+        <a id="entrar" href="./login.html" hidden>Entrar na minha conta</a>
+
+        <div id="conteudo" hidden>
+            <section class="gestao-painel">
+                <h2>Escrever avaliação</h2>
+                <form id="form-avaliacao" class="form-gestao">
+                    <div class="campo">
+                        <label for="destinatario">Quem você quer avaliar?</label>
+                        <select id="destinatario" required>
+                            <option value="">Carregando nomes…</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <fieldset id="avaliacao-estrelas" class="av-estrelas">
+                            <legend>Qual é a sua nota?</legend>
+                            <div class="av-opcoes">
+                                <label><input type="radio" name="nota" value="1" required aria-label="1 estrela"><span aria-hidden="true">★</span></label>
+                                <label><input type="radio" name="nota" value="2" aria-label="2 estrelas"><span aria-hidden="true">★</span></label>
+                                <label><input type="radio" name="nota" value="3" aria-label="3 estrelas"><span aria-hidden="true">★</span></label>
+                                <label><input type="radio" name="nota" value="4" aria-label="4 estrelas"><span aria-hidden="true">★</span></label>
+                                <label><input type="radio" name="nota" value="5" aria-label="5 estrelas"><span aria-hidden="true">★</span></label>
+                            </div>
+                            <span id="nota-descricao">Escolha de 1 a 5 estrelas</span>
+                        </fieldset>
+                    </div>
+                    <div class="campo">
+                        <label for="comentario">Comentário</label>
+                        <textarea id="comentario" rows="3" required></textarea>
+                    </div>
+                    <button id="enviar" type="submit">Enviar avaliação</button>
+                </form>
+                <p id="mensagem" role="status"></p>
+            </section>
+
+            <section class="gestao-painel">
+                <h2>Avaliações que escrevi</h2>
+                <ul id="feitas"></ul>
+            </section>
+            <section class="gestao-painel">
+                <h2>Avaliações que recebi</h2>
+                <ul id="recebidas"></ul>
+            </section>
+            <p id="estado-listas" role="status"></p>
+        </div>
+    </main>
+</body>
+</html>
+
+

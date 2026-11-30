@@ -88,7 +88,7 @@ async function renderizarNavegacao() {
         }
 
         menu.prepend(criarLink("Mensagens", "./mensagens.html"));
-
+        menu.prepend(criarLink("Avaliações", "./avaliacoes.html"));
         if (usuario.tipo === "locador") {
             const link = criarLink(
                 "Minhas repúblicas",

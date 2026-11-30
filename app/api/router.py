@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 
+from app.modules.avaliacoes.router import router as avaliacoes_router
+
 from app.modules.autenticacao.router import (
     router as autenticacao_router
 )
@@ -35,3 +37,5 @@ api_router.include_router(busca_router)
 api_router.include_router(imagens_router)
 api_router.include_router(feedbacks_router)
 api_router.include_router(conversas_router)
+api_router.include_router(avaliacoes_router)
+api_router.include_router(recebidas_router)
