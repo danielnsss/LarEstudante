@@ -173,17 +173,25 @@ function criarCartao(republica, perfil) {
             : "Comodidades: não informadas"
     );
 
-    if (Number.isInteger(republica.id)) {
+        if (Number.isInteger(republica.id)) {
         const link = document.createElement("a");
         link.className = "cartao-link";
         link.href = `./detalhes.html?id=${republica.id}`;
         link.textContent = "Ver detalhes";
         cartao.appendChild(link);
+    }
 
     if (!perfil || perfil.tipo === "estudante") {
         const contato = document.createElement("a");
-        contato.href = perfil ? `./mensagens.html?republica=${republica.id}` : "./login.html";
-        contato.textContent = perfil ? "Conversar com o locador" : "Entre para conversar";
+
+        contato.href = perfil
+            ? `./mensagens.html?republica=${republica.id}`
+            : "./login.html";
+
+        contato.textContent = perfil
+            ? "Conversar com o locador"
+            : "Entre para conversar";
+
         cartao.appendChild(contato);
     }
 
