@@ -2,7 +2,7 @@
 const CHAVE_TOKEN = "larestudante_token";
 
 
-async function requisitarJson(caminho, opcoes = {}) {
+export async function requisitarJson(caminho, opcoes = {}) {
     const headers = {
         Accept: "application/json"
     };
