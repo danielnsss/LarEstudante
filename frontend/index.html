@@ -1,130 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e4c">
+    <meta name="description" content="Encontre repúblicas e moradias compartilhadas para sua vida universitária no LarEstudante.">
+    <title>LarEstudante — Seu novo lar começa aqui</title>
 
-    <title>LarEstudante — Encontre sua moradia</title>
-
-    <link rel="stylesheet" href="./css/style.css?v=5">
-
+    <link rel="stylesheet" href="./css/style.css?v=6">
+    <link rel="stylesheet" href="./css/logo-larestudante.css?v=1">
+    <link rel="icon" type="image/png" href="./img/favicon-larestudante.png">
+    <!-- IDs e scripts originais preservados para manter busca e sessão. -->
     <script type="module" src="./js/busca.js"></script>
     <script type="module" src="./js/navegacao.js"></script>
+    <script type="module" src="./js/entrada-por-perfil.js?v=1"></script>
 </head>
-<body>
+<body class="pagina-inicial">
+    <a class="pular-conteudo" href="#conteudo-principal">Ir para o conteúdo</a>
+
     <header class="cabecalho">
         <div class="container barra-superior">
-            <a class="marca" href="./">
-                <span class="marca-icone">⌂</span>
-                Lar<span>Estudante</span>
+            <a class="marca" href="./" aria-label="LarEstudante — página inicial">
+                <span class="marca-icone" aria-hidden="true">⌂</span>
+                <span class="marca-nome">Lar<span>Estudante</span></span>
             </a>
 
             <div class="acoes-topo">
-                <span class="descricao-topo">
-                    Moradia estudantil
-                </span>
-
-                <nav
-                    id="menu-usuario"
-                    class="menu-usuario"
-                    aria-label="Navegação principal">
-                </nav>
+                <span class="descricao-topo">Seu espaço na vida universitária</span>
+                <nav id="menu-usuario" class="menu-usuario" aria-label="Navegação principal"></nav>
             </div>
         </div>
     </header>
 
-    <main>
-        <section class="destaque">
-            <div class="container">
+    <main id="conteudo-principal">
+        <section class="destaque" aria-labelledby="titulo-principal">
+            <div class="container destaque-grade">
                 <div class="destaque-conteudo">
-                    <p class="etiqueta">
+                    <span class="selo-apresentacao">
+                        <span class="selo-ponto" aria-hidden="true"></span>
                         ENCONTRE SEU NOVO LAR
-                    </p>
+                    </span>
 
-                    <h1>
-                        Seu lugar na vida universitária começa aqui.
+                    <h1 id="titulo-principal">
+                        Mais que uma moradia.
+                        <span>Seu lugar na universidade.</span>
                     </h1>
 
                     <p class="subtitulo">
-                        Encontre repúblicas e moradias compartilhadas
-                        de acordo com suas necessidades.
+                        Encontre repúblicas que combinam com seu orçamento,
+                        sua rotina e seu jeito de viver. Sua próxima etapa começa aqui.
                     </p>
 
-                    <form id="form-busca" class="form-busca">
+                    <form id="form-busca" class="form-busca" aria-label="Busca rápida de repúblicas">
                         <div class="campo">
                             <label for="localizacao">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                 Localização
                             </label>
-
-                            <input
-                                id="localizacao"
-                                name="localizacao"
-                                type="text"
-                                placeholder="Ex.: Picos">
+                            <input id="localizacao" name="localizacao" type="text" autocomplete="address-level2" placeholder="Ex.: Picos, PI">
                         </div>
 
                         <div class="campo">
                             <label for="preco">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M16 15h2"/></svg>
                                 Preço máximo (R$)
                             </label>
-
-                            <input
-                                id="preco"
-                                name="preco_maximo"
-                                type="number"
-                                min="0.01"
-                                step="0.01"
-                                placeholder="Ex.: 800">
+                            <input id="preco" name="preco_maximo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 800">
                         </div>
 
-                        <button
-                            type="submit"
-                            class="botao-primario">
+                        <button type="submit" class="botao-primario">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
                             Buscar repúblicas
                         </button>
                     </form>
 
-                    <a
-                        class="atalho-explorar"
-                        href="./explorar.html">
-                        Explorar repúblicas com todos os filtros
-                    </a>
+                    <div class="destaque-acoes">
+                        <span class="dica-busca">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                            Busca rápida e gratuita
+                        </span>
+                        <a class="atalho-explorar" href="./explorar.html">
+                            Ver todos os filtros
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="destaque-visual" aria-hidden="true">
+                    <div class="visual-circulo visual-circulo-a"></div>
+                    <div class="visual-circulo visual-circulo-b"></div>
+                    <div class="visual-moldura">
+                        <img src="./img/ilustracao-moradia.svg" alt="" width="560" height="460">
+                    </div>
+                    <div class="visual-cartao visual-cartao-superior">
+                        <span class="visual-cartao-icone">⌂</span>
+                        <span>Um lugar para chamar de lar</span>
+                    </div>
+                    <div class="visual-cartao visual-cartao-inferior">
+                        <span class="visual-check">✓</span>
+                        <span>Explore no seu ritmo</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="secao-resultados container">
+        <section class="secao-resultados container" id="republicas" aria-labelledby="titulo-republicas">
             <div class="titulo-secao">
                 <div>
-                    <p class="etiqueta">MORADIAS</p>
+                    <span class="selo-secao">DESCUBRA SEU PRÓXIMO LAR</span>
+                    <h2 id="titulo-republicas">Repúblicas disponíveis</h2>
+                    <p>Confira as oportunidades de moradia cadastradas na plataforma.</p>
+                </div>
+                <a class="link-ver-todas" href="./explorar.html">
+                    Explorar todas <span aria-hidden="true">→</span>
+                </a>
+            </div>
 
-                    <h2>Repúblicas disponíveis</h2>
+            <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+            <div id="lista-republicas" class="grade-republicas" aria-live="polite"></div>
+        </section>
 
-                    <p>
-                        Confira anúncios cadastrados na plataforma.
-                    </p>
+        <section class="secao-como-funciona" aria-labelledby="titulo-como-funciona">
+            <div class="container">
+                <div class="como-funciona-cabecalho">
+                    <span class="selo-secao">SIMPLES DO COMEÇO AO FIM</span>
+                    <h2 id="titulo-como-funciona">Sua moradia em três passos</h2>
+                    <p>Mais praticidade para encontrar um lugar que faça sentido para você.</p>
+                </div>
+                <div class="passos-grade">
+                    <article class="passo-cartao">
+                        <span class="passo-numero">01</span>
+                        <div class="passo-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                        </div>
+                        <h3>Explore as opções</h3>
+                        <p>Pesquise repúblicas por localização, preço e características.</p>
+                    </article>
+                    <article class="passo-cartao">
+                        <span class="passo-numero">02</span>
+                        <div class="passo-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 5 2 2 4-4"/></svg>
+                        </div>
+                        <h3>Veja os detalhes</h3>
+                        <p>Confira fotos, informações da moradia e vagas disponíveis.</p>
+                    </article>
+                    <article class="passo-cartao">
+                        <span class="passo-numero">03</span>
+                        <div class="passo-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.7 7.7 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L4 20l1.2-4A7.4 7.4 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M8 11.5h8"/></svg>
+                        </div>
+                        <h3>Converse com o locador</h3>
+                        <p>Crie sua conta para tirar dúvidas e iniciar uma conversa.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <p
-                id="mensagem"
-                class="mensagem"
-                role="status">
-            </p>
-
-            <div
-                id="lista-republicas"
-                class="grade-republicas">
+        <section class="convite-locador container" aria-labelledby="titulo-locador">
+            <div>
+                <span class="selo-claro">PARA QUEM OFERECE MORADIA</span>
+                <h2 id="titulo-locador">Tem uma república para anunciar?</h2>
+                <p>Cadastre sua moradia, organize seus anúncios e converse com estudantes interessados.</p>
             </div>
+            <a class="botao-convite" href="./cadastro.html">
+                Começar a anunciar <span aria-hidden="true">→</span>
+            </a>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="container">
-            <p>
-                LarEstudante — Plataforma de moradia estudantil
-            </p>
+        <div class="container rodape-conteudo">
+            <div class="rodape-marca">
+                <strong>LarEstudante</strong>
+                <p>Mais perto do seu próximo lar.</p>
+            </div>
+            <div class="rodape-links">
+                <a href="./explorar.html">Explorar repúblicas</a>
+                <a href="./cadastro.html">Criar conta</a>
+            </div>
         </div>
     </footer>
 </body>

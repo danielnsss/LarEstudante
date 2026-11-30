@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 0 560 460" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="560" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#F1FCF7"/><stop offset="1" stop-color="#D6EFE3"/></linearGradient>
+    <linearGradient id="walls" x1="180" y1="110" x2="433" y2="385" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF6"/><stop offset="1" stop-color="#E2EEE7"/></linearGradient>
+    <linearGradient id="roof" x1="150" y1="126" x2="427" y2="217" gradientUnits="userSpaceOnUse"><stop stop-color="#17856F"/><stop offset="1" stop-color="#075745"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="90" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#B4E2D7"/><stop offset="1" stop-color="#80C2B4"/></linearGradient>
+    <filter id="shadow" x="0" y="0" width="560" height="460" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#0B6854" flood-opacity=".14"/></filter>
+    <filter id="soft" x="0" y="0" width="560" height="460" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0B6854" flood-opacity=".1"/></filter>
+  </defs>
+  <rect width="560" height="460" rx="32" fill="url(#sky)"/>
+  <circle cx="443" cy="93" r="62" fill="#C1E8D5" opacity=".72"/>
+  <circle cx="100" cy="99" r="28" fill="#D2EFE0" opacity=".8"/>
+  <path d="M0 348C112 313 194 348 281 332c113-22 158-22 279 2v126H0V348Z" fill="#BFE3C9"/>
+  <path d="M0 376c114-24 173-10 263-8 106 3 182-25 297-9v101H0V376Z" fill="#9BD4B5"/>
+  <ellipse cx="299" cy="400" rx="213" ry="28" fill="#448E73" opacity=".19"/>
+
+  <!-- prédio / casa principal -->
+  <g filter="url(#shadow)">
+    <rect x="165" y="161" width="260" height="212" rx="13" fill="url(#walls)"/>
+    <path d="M143 178 286 79c8-6 16-6 24 0l144 99c9 6 5 21-7 21H150c-12 0-16-15-7-21Z" fill="url(#roof)"/>
+    <path d="m165 177 133-92 127 90" stroke="#61B99B" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <path d="M176 200h238" stroke="#C2DCD0" stroke-width="3"/>
+    <rect x="266" y="272" width="77" height="101" rx="12" fill="#0B6654"/>
+    <rect x="279" y="282" width="51" height="91" rx="8" fill="#167D69"/>
+    <circle cx="317" cy="330" r="3.5" fill="#E6C77F"/>
+    <rect x="194" y="222" width="54" height="67" rx="7" fill="url(#glass)" stroke="#0E7461" stroke-width="7"/>
+    <path d="M221 223v65M195 255h52" stroke="#0E7461" stroke-width="5"/>
+    <rect x="360" y="222" width="45" height="67" rx="7" fill="url(#glass)" stroke="#0E7461" stroke-width="7"/>
+    <path d="M383 223v65M361 256h43" stroke="#0E7461" stroke-width="4"/>
+    <rect x="181" y="353" width="79" height="12" rx="6" fill="#B7D6C1"/>
+    <rect x="352" y="353" width="69" height="12" rx="6" fill="#B7D6C1"/>
+  </g>
+
+  <!-- árvore esquerda -->
+  <g filter="url(#soft)">
+    <rect x="94" y="288" width="13" height="98" rx="6" fill="#8B6044"/>
+    <circle cx="100" cy="263" r="47" fill="#2C9672"/>
+    <circle cx="75" cy="282" r="33" fill="#3EB18A"/>
+    <circle cx="120" cy="289" r="37" fill="#278666"/>
+    <circle cx="100" cy="238" r="30" fill="#59C298"/>
+  </g>
+
+  <!-- planta direita -->
+  <g filter="url(#soft)">
+    <rect x="463" y="332" width="8" height="54" rx="4" fill="#9B6B4D"/>
+    <path d="M467 345c-35-15-41-39-19-50 23 3 32 27 19 50Zm1-16c7-34 27-43 40-30-3 19-16 29-40 30Zm-2 30c-27-3-38-19-28-34 18 0 31 15 28 34Z" fill="#2E9977"/>
+    <path d="M454 379h28l-5 28h-18l-5-28Z" fill="#F3E7CD"/>
+    <path d="M455 382h27" stroke="#D0BB99" stroke-width="3"/>
+  </g>
+  <path d="M208 391h163" stroke="#F1F8EA" stroke-width="11" stroke-linecap="round" opacity=".85"/>
+  <circle cx="470" cy="120" r="7" fill="#78C7A8" opacity=".9"/>
+  <circle cx="127" cy="173" r="6" fill="#78C7A8" opacity=".7"/>
+  <path d="m467 167 7 7 12-15" stroke="#278866" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+</svg>

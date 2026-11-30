@@ -1,0 +1,40 @@
+/* LarEstudante — marca premium.
+   Estilo complementar: preserva o HTML, a navegação e os scripts existentes.
+   Requer: frontend/img/logo-larestudante.png
+*/
+.marca > .marca-icone,
+.le-explorar-ui .le-marca > .le-marca-simbolo {
+    display: inline-block !important;
+    flex: 0 0 44px;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    padding: 0 !important;
+    margin-right: 7px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: transparent url("../img/logo-larestudante.png") center / contain no-repeat !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+/* Remove apenas a casinha antiga (texto ou SVG) de dentro do ícone. */
+.marca > .marca-icone > svg,
+.marca > .marca-icone > * {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .marca > .marca-icone,
+    .le-explorar-ui .le-marca > .le-marca-simbolo {
+        flex-basis: 38px;
+        min-width: 38px;
+        width: 38px !important;
+        height: 38px !important;
+        margin-right: 4px !important;
+    }
+}
