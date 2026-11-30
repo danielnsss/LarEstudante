@@ -14,6 +14,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+from app.modules.imagens.models import ImagemRepublica
 
 
 class Republica(Base):
@@ -63,6 +64,11 @@ class Republica(Base):
     comodidades: Mapped[list[Comodidade]] = relationship(
         secondary="republica_comodidades",
         back_populates="republicas"
+    )
+    imagens: Mapped[list[ImagemRepublica]] = relationship(
+        back_populates="republica",
+        cascade="all, delete-orphan",
+        order_by="ImagemRepublica.id"
     )
 
 

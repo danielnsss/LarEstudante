@@ -14,7 +14,10 @@ from app.modules.republicas.schemas import (
 def buscar_por_id(db: Session, republica_id: int):
     consulta = (
         select(Republica)
-        .options(selectinload(Republica.comodidades))
+        .options(
+            selectinload(Republica.comodidades),
+            selectinload(Republica.imagens)
+        )
         .where(Republica.id == republica_id)
     )
 
@@ -24,7 +27,10 @@ def buscar_por_id(db: Session, republica_id: int):
 def listar_por_locador(db: Session, locador_id: int):
     consulta = (
         select(Republica)
-        .options(selectinload(Republica.comodidades))
+        .options(
+            selectinload(Republica.comodidades),
+            selectinload(Republica.imagens)
+        )
         .where(Republica.locador_id == locador_id)
         .order_by(Republica.id)
     )
@@ -133,7 +139,10 @@ def buscar_disponiveis(
 ):
     consulta = (
         select(Republica)
-        .options(selectinload(Republica.comodidades))
+        .options(
+            selectinload(Republica.comodidades),
+            selectinload(Republica.imagens)
+        )
         .where(
             Republica.vagas_disponiveis >= vagas_minimas
         )

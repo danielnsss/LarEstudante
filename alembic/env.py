@@ -7,6 +7,8 @@ from sqlalchemy import create_engine, pool
 from app.database.base import Base
 from app.modules.usuarios import models as usuarios_models
 from app.modules.republicas import models as republicas_models
+from app.modules.imagens import models as imagens_models
+from app.modules.feedbacks import models as feedbacks_models
 
 config = context.config
 

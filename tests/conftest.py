@@ -39,3 +39,10 @@ def cliente_api():
         app.dependency_overrides.clear()
         Base.metadata.drop_all(bind=engine_teste)
         engine_teste.dispose()
+
+
+@pytest.fixture(autouse=True)
+def diretorio_upload_teste(tmp_path, monkeypatch):
+    """Isola os arquivos enviados em cada teste."""
+
+    monkeypatch.setenv("UPLOAD_DIR", str(tmp_path / "uploads"))
