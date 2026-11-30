@@ -60,6 +60,7 @@ async function renderizarNavegacao() {
     indicador.textContent = "Sessão iniciada";
 
     menu.append(
+        criarLink("Feedback", "./feedback.html"),
         indicador,
         criarBotaoSair()
     );
@@ -86,6 +87,8 @@ async function renderizarNavegacao() {
             return;
         }
 
+        menu.prepend(criarLink("Mensagens", "./mensagens.html"));
+        menu.prepend(criarLink("Avaliações", "./avaliacoes.html"));
         if (usuario.tipo === "locador") {
             const link = criarLink(
                 "Minhas repúblicas",

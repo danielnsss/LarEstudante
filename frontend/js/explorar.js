@@ -1,3 +1,5 @@
+import { consultarPerfil, obterToken } from "./autenticacao.js";
+
 
 const formulario = document.getElementById("form-filtros");
 const grade = document.getElementById("grade-resultados");
@@ -12,6 +14,8 @@ const formatadorPreco = new Intl.NumberFormat("pt-BR", {
 });
 
 let controladorAtual = null;
+const token = obterToken();
+const perfilAtual = token ? consultarPerfil(token).catch(() => null) : Promise.resolve(null);
 
 
 function montarParametros() {
@@ -87,10 +91,43 @@ function obterComodidades(republica) {
         .filter(Boolean);
 }
 
+function obterImagens(republica) {
+    if (!Array.isArray(republica.imagens)) {
+        return [];
+    }
 
-function criarCartao(republica) {
+    return republica.imagens
+        .map(item => item?.url)
+        .filter(Boolean);
+}
+
+
+function criarImagemPrincipal(republica) {
+    const [principal] = obterImagens(republica);
+
+    if (!principal) {
+        const vazio = document.createElement("div");
+        vazio.className = "cartao-sem-imagem";
+        vazio.textContent = "Sem foto";
+        return vazio;
+    }
+
+    const imagem = document.createElement("img");
+    imagem.className = "cartao-imagem";
+    imagem.src = principal;
+    imagem.alt = `Foto de ${republica.titulo ?? "república"}`;
+    imagem.loading = "lazy";
+
+    return imagem;
+}
+
+
+
+function criarCartao(republica, perfil) {
     const cartao = document.createElement("article");
     cartao.className = "cartao";
+
+    cartao.appendChild(criarImagemPrincipal(republica));
 
     adicionarTexto(
         cartao,
@@ -136,11 +173,33 @@ function criarCartao(republica) {
             : "Comodidades: não informadas"
     );
 
+        if (Number.isInteger(republica.id)) {
+        const link = document.createElement("a");
+        link.className = "cartao-link";
+        link.href = `./detalhes.html?id=${republica.id}`;
+        link.textContent = "Ver detalhes";
+        cartao.appendChild(link);
+    }
+
+    if (!perfil || perfil.tipo === "estudante") {
+        const contato = document.createElement("a");
+
+        contato.href = perfil
+            ? `./mensagens.html?republica=${republica.id}`
+            : "./login.html";
+
+        contato.textContent = perfil
+            ? "Conversar com o locador"
+            : "Entre para conversar";
+
+        cartao.appendChild(contato);
+    }
+
     return cartao;
 }
 
 
-function apresentarResultados(republicas) {
+function apresentarResultados(republicas, perfil) {
     grade.replaceChildren();
 
     if (republicas.length === 0) {
@@ -154,7 +213,7 @@ function apresentarResultados(republicas) {
     const fragmento = document.createDocumentFragment();
 
     for (const republica of republicas) {
-        fragmento.appendChild(criarCartao(republica));
+        fragmento.appendChild(criarCartao(republica, perfil));
     }
 
     grade.appendChild(fragmento);
@@ -201,7 +260,10 @@ async function buscarRepublicas() {
             throw new Error("Resposta inesperada da API.");
         }
 
-        apresentarResultados(dados);
+        const perfil = await perfilAtual;
+        if (!sinal.aborted) {
+            apresentarResultados(dados, perfil);
+        }
 
     } catch (erro) {
         if (erro.name === "AbortError") {

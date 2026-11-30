@@ -1,0 +1,200 @@
+﻿.gestao-pagina {
+    padding-top: clamp(28px, 5vw, 56px);
+}
+
+.gestao-pagina h1 {
+    margin: 0 0 8px;
+    color: var(--primaria-escura);
+}
+
+#sessao {
+    margin: 0 0 28px;
+    color: var(--secundario);
+    line-height: 1.6;
+}
+
+#conteudo {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+        "formulario feitas"
+        "formulario recebidas"
+        "formulario estado";
+    gap: 18px 24px;
+    align-items: start;
+}
+
+#conteudo > section:first-of-type {
+    grid-area: formulario;
+    border-top: 4px solid var(--primaria);
+}
+
+#conteudo > section:nth-of-type(2) { grid-area: feitas; }
+#conteudo > section:nth-of-type(3) { grid-area: recebidas; }
+#estado-listas { grid-area: estado; }
+
+#conteudo h2 {
+    margin: 0 0 20px;
+    color: var(--primaria-escura);
+    font-size: clamp(20px, 2vw, 25px);
+    letter-spacing: -0.5px;
+}
+
+#form-avaliacao select {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: var(--branco);
+    color: var(--texto);
+    font: inherit;
+}
+
+#form-avaliacao select:focus-visible,
+#enviar:focus-visible {
+    outline: 2px solid var(--primaria);
+    outline-offset: 3px;
+}
+
+#enviar {
+    min-height: 46px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primaria);
+    color: var(--branco);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#enviar:hover { background: var(--primaria-escura); }
+#enviar:disabled { opacity: 0.65; cursor: wait; }
+
+#mensagem:not(:empty),
+#estado-listas:not(:empty) {
+    padding: 12px 15px;
+    border-left: 3px solid var(--primaria);
+    background: #eef8f5;
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+#mensagem:empty,
+#estado-listas:empty { display: none; }
+
+#feitas, #recebidas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#feitas li, #recebidas li {
+    padding: 16px 0;
+    border-top: 1px solid var(--borda);
+    color: var(--secundario);
+    overflow-wrap: anywhere;
+}
+
+#feitas li:last-child, #recebidas li:last-child { padding-bottom: 0; }
+
+.av-resumo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--texto);
+}
+
+.av-nota {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #e6f4ee;
+    color: var(--primaria-escura);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.av-comentario {
+    margin: 12px 0 8px;
+    color: var(--texto);
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.av-data { font-size: 13px; }
+
+@media (max-width: 760px) {
+    #conteudo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "formulario" "feitas" "recebidas" "estado";
+    }
+
+    .gestao-painel { padding: 20px; }
+    .barra-superior, .acoes-topo, .menu-usuario { flex-wrap: wrap; }
+}
+
+.av-estrelas {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.av-estrelas legend {
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.av-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.av-opcoes label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 46px;
+    margin: 0;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.av-opcoes input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.av-opcoes span {
+    color: var(--secundario);
+    font-size: 34px;
+    line-height: 1;
+}
+
+.av-opcoes label.acesa span { color: var(--primaria); }
+
+.av-opcoes label:focus-within {
+    outline: 2px solid var(--primaria);
+    outline-offset: 1px;
+}
+
+#nota-descricao {
+    display: block;
+    margin-top: 5px;
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+.av-nota { letter-spacing: 1px; }

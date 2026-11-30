@@ -32,6 +32,10 @@ const camposFormulario = [
     "comodidades"
 ];
 
+const LIMITE_IMAGENS = 5;
+const TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024;
+const TIPOS_IMAGEM = ["image/jpeg", "image/png", "image/webp"];
+
 let idEmEdicao = null;
 let anuncioOriginal = null;
 
@@ -53,7 +57,10 @@ async function solicitarAPI(caminho, metodo = "GET", dados = null) {
         Authorization: `Bearer ${token}`
     };
 
-    if (dados !== null) {
+    const ehUpload = dados instanceof FormData;
+
+    // Em uploads o navegador define o Content-Type com o boundary.
+    if (dados !== null && !ehUpload) {
         cabecalhos["Content-Type"] = "application/json";
     }
 
@@ -63,7 +70,7 @@ async function solicitarAPI(caminho, metodo = "GET", dados = null) {
     };
 
     if (dados !== null) {
-        opcoes.body = JSON.stringify(dados);
+        opcoes.body = ehUpload ? dados : JSON.stringify(dados);
     }
 
     const resposta = await fetch(caminho, opcoes);
@@ -82,7 +89,9 @@ async function solicitarAPI(caminho, metodo = "GET", dados = null) {
         } else if (resposta.status === 403) {
             mensagem = "Você não possui permissão para esta operação.";
         } else if (resposta.status === 404) {
-            mensagem = "República não encontrada.";
+            mensagem = typeof resultado?.detail === "string"
+                ? resultado.detail
+                : "República não encontrada.";
         } else if (resultado?.detail) {
             if (typeof resultado.detail === "string") {
                 mensagem = resultado.detail;
@@ -241,6 +250,143 @@ function criarParagrafo(elemento, classe, texto) {
 }
 
 
+async function enviarImagem(republicaId, arquivo) {
+    if (!TIPOS_IMAGEM.includes(arquivo.type)) {
+        mensagemFormulario.textContent =
+            "Formato não permitido. Use JPEG, PNG ou WebP.";
+        return;
+    }
+
+    if (arquivo.size > TAMANHO_MAXIMO_IMAGEM) {
+        mensagemFormulario.textContent =
+            "A imagem excede o limite de 5 MB.";
+        return;
+    }
+
+    const dados = new FormData();
+    dados.append("arquivo", arquivo);
+
+    mensagemFormulario.textContent = "Enviando imagem...";
+
+    try {
+        await solicitarAPI(
+            `/republicas/${republicaId}/imagens`,
+            "POST",
+            dados
+        );
+
+        mensagemFormulario.textContent =
+            "Imagem adicionada com sucesso.";
+
+        await carregarRepublicas();
+
+    } catch (erro) {
+        mensagemFormulario.textContent = erro.message;
+    }
+}
+
+
+async function removerImagem(republicaId, imagemId) {
+    const confirmado = window.confirm(
+        "Deseja realmente remover esta imagem?"
+    );
+
+    if (!confirmado) {
+        return;
+    }
+
+    try {
+        await solicitarAPI(
+            `/republicas/${republicaId}/imagens/${imagemId}`,
+            "DELETE"
+        );
+
+        mensagemFormulario.textContent = "Imagem removida.";
+
+        await carregarRepublicas();
+
+    } catch (erro) {
+        mensagemFormulario.textContent = erro.message;
+    }
+}
+
+
+function criarSecaoImagens(republica, republicaId) {
+    const imagens = Array.isArray(republica.imagens)
+        ? republica.imagens
+        : [];
+
+    const secao = document.createElement("div");
+    secao.className = "gestao-imagens";
+
+    criarParagrafo(
+        secao,
+        "gestao-detalhe",
+        `Imagens (${imagens.length}/${LIMITE_IMAGENS})`
+    );
+
+    if (imagens.length > 0) {
+        const grade = document.createElement("div");
+        grade.className = "gestao-miniaturas";
+
+        for (const item of imagens) {
+            const figura = document.createElement("figure");
+            figura.className = "gestao-miniatura";
+
+            const imagem = document.createElement("img");
+            imagem.src = item.url;
+            imagem.alt = `Foto de ${republica.titulo ?? "república"}`;
+            imagem.loading = "lazy";
+
+            const remover = document.createElement("button");
+            remover.type = "button";
+            remover.className = "gestao-remover-imagem";
+            remover.textContent = "Remover";
+            remover.setAttribute(
+                "aria-label",
+                "Remover esta imagem"
+            );
+
+            remover.addEventListener("click", () => {
+                removerImagem(republicaId, item.id);
+            });
+
+            figura.append(imagem, remover);
+            grade.appendChild(figura);
+        }
+
+        secao.appendChild(grade);
+    }
+
+    const entrada = document.createElement("input");
+    entrada.type = "file";
+    entrada.accept = TIPOS_IMAGEM.join(",");
+    entrada.hidden = true;
+
+    entrada.addEventListener("change", () => {
+        const [arquivo] = entrada.files;
+
+        entrada.value = "";
+
+        if (arquivo) {
+            enviarImagem(republicaId, arquivo);
+        }
+    });
+
+    const adicionar = document.createElement("button");
+    adicionar.type = "button";
+    adicionar.className = "gestao-botao-imagem";
+    adicionar.textContent = "Adicionar imagem";
+    adicionar.disabled = imagens.length >= LIMITE_IMAGENS;
+
+    adicionar.addEventListener("click", () => entrada.click());
+
+    secao.append(entrada, adicionar);
+
+    return secao;
+}
+
+
 function criarCartao(republica) {
     const cartao = document.createElement("article");
     cartao.className = "gestao-cartao";
@@ -290,6 +436,10 @@ function criarCartao(republica) {
             ? `Comodidades: ${comodidades.join(", ")}`
             : "Comodidades: nenhuma informada"
     );
+
+    if (id != null) {
+        cartao.appendChild(criarSecaoImagens(republica, id));
+    }
 
     const acoes = document.createElement("div");
     acoes.className = "gestao-acoes";

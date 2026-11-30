@@ -913,3 +913,436 @@ h1 {
         font-size: 24px;
     }
 }
+
+/* Imagens das repúblicas (RF06) */
+
+.cartao-imagem,
+.cartao-sem-imagem {
+    display: block;
+    width: calc(100% + 46px);
+    height: 180px;
+    margin: -23px -23px 16px;
+    border-radius: 15px 15px 0 0;
+}
+
+.cartao-imagem {
+    object-fit: cover;
+    background: var(--borda);
+}
+
+.cartao-sem-imagem {
+    display: grid;
+    place-items: center;
+    background: #e6f4ee;
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+.cartao-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--primaria);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cartao-link:hover {
+    text-decoration: underline;
+}
+
+.gestao-imagens {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+}
+
+.gestao-miniaturas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+
+.gestao-miniatura {
+    margin: 0;
+    min-width: 0;
+}
+
+.gestao-miniatura img {
+    display: block;
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.gestao-remover-imagem {
+    width: 100%;
+    margin-top: 5px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: #a32626;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gestao-remover-imagem:hover {
+    text-decoration: underline;
+}
+
+.gestao-botao-imagem {
+    padding: 10px 14px;
+    border: 1px dashed var(--primaria);
+    border-radius: 9px;
+    background: white;
+    color: var(--primaria);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gestao-botao-imagem:hover:not(:disabled) {
+    background: #edf7f2;
+}
+
+.gestao-botao-imagem:disabled {
+    border-color: var(--borda);
+    color: var(--secundario);
+    cursor: not-allowed;
+}
+
+
+/* Página de detalhes da república */
+
+.detalhes-pagina {
+    padding-top: 40px;
+    padding-bottom: 90px;
+}
+
+.detalhes-voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--primaria);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detalhes-voltar:hover {
+    text-decoration: underline;
+}
+
+.detalhes-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.detalhes-imagem-area {
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+}
+
+.detalhes-imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.detalhes-sem-imagem {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+    text-align: center;
+    padding: 20px;
+}
+
+.detalhes-miniaturas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.detalhes-miniaturas[hidden] {
+    display: none;
+}
+
+.detalhes-miniatura {
+    width: 84px;
+    height: 64px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: var(--borda);
+    cursor: pointer;
+}
+
+.detalhes-miniatura[aria-pressed="true"] {
+    border-color: var(--primaria);
+}
+
+.detalhes-miniatura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detalhes-info {
+    min-width: 0;
+}
+
+.indicador-detalhe {
+    margin: 0;
+    color: var(--primaria);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.detalhes-info h1 {
+    margin: 10px 0;
+    font-size: clamp(26px, 3.5vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.detalhe-preco {
+    margin: 0 0 22px;
+    color: var(--primaria);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.detalhes-lista {
+    margin: 0 0 26px;
+    padding: 6px 20px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+}
+
+.detalhes-lista > div {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.detalhes-lista > div:last-child {
+    border-bottom: 0;
+}
+
+.detalhes-lista dt {
+    color: var(--secundario);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.detalhes-lista dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-info h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.detalhe-descricao {
+    margin: 0;
+    color: var(--secundario);
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+    .detalhes-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Feedback dos usuários (RF12) */
+
+.feedback-pagina {
+    padding-top: 55px;
+    padding-bottom: 90px;
+}
+
+.feedback-apresentacao {
+    margin-bottom: 30px;
+}
+
+.feedback-apresentacao h1 {
+    margin: 12px 0 15px;
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+.feedback-apresentacao > p:last-child {
+    max-width: 660px;
+    color: var(--secundario);
+    line-height: 1.6;
+}
+
+.feedback-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.feedback-painel {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+    box-shadow: 0 5px 22px #122d2410;
+}
+
+.feedback-painel h2 {
+    margin: 0 0 18px;
+    font-size: 22px;
+}
+
+.form-feedback {
+    display: grid;
+    gap: 18px;
+}
+
+.form-feedback select,
+.form-feedback textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+.form-feedback select {
+    height: 46px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.form-feedback textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-feedback select:focus,
+.form-feedback textarea:focus {
+    outline: 2px solid var(--primaria);
+    outline-offset: 1px;
+}
+
+.feedback-lista {
+    display: grid;
+    gap: 14px;
+}
+
+.feedback-item {
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--fundo);
+}
+
+.feedback-item p {
+    margin: 10px 0 0;
+    line-height: 1.55;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.feedback-item-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.feedback-item time {
+    color: var(--secundario);
+    font-size: 12px;
+}
+
+.feedback-categoria {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e6f4ee;
+    color: var(--primaria);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.feedback-problema {
+    background: #fdeaea;
+    color: #a32626;
+}
+
+.feedback-elogio {
+    background: #fff6dc;
+    color: #8a5d00;
+}
+
+@media (max-width: 850px) {
+    .feedback-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+#chat[hidden],
+#form-chat[hidden] {
+    display: none;
+}
+
+#conversas-chat {
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.chat-historico {
+    list-style: none;
+    padding: 0;
+    max-height: 25rem;
+    overflow-y: auto;
+}
+
+.chat-historico li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #dce3e6;
+}
+
+.chat-historico p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0.25rem 0 0;
+}
+
+@media (max-width: 580px) {
+    .barra-superior,
+    .acoes-topo,
+    .menu-usuario {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .barra-superior {
+        padding-block: 12px;
+    }
+}

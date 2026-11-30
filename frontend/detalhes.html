@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes da república — LarEstudante</title>
+
+    <link rel="stylesheet" href="./css/style.css?v=5">
+
+    <script type="module" src="./js/detalhes.js"></script>
+    <script type="module" src="./js/navegacao.js"></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container barra-superior">
+            <a class="marca" href="./">
+                <span class="marca-icone">⌂</span>
+                Lar<span>Estudante</span>
+            </a>
+
+            <div class="acoes-topo">
+                <a class="link-inicio" href="./">Início</a>
+
+                <a class="link-inicio" href="./explorar.html">
+                    Explorar
+                </a>
+
+                <nav
+                    id="menu-usuario"
+                    class="menu-usuario"
+                    aria-label="Navegação principal">
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container detalhes-pagina">
+        <a class="detalhes-voltar" href="./explorar.html">
+            ← Voltar para a pesquisa
+        </a>
+
+        <p
+            id="estado-detalhes"
+            class="mensagem"
+            role="status"
+            aria-live="polite">
+            Carregando república...
+        </p>
+
+        <article id="conteudo-detalhes" class="detalhes-layout" hidden>
+            <section class="detalhes-galeria" aria-label="Fotos">
+                <div id="imagem-principal-area" class="detalhes-imagem-area">
+                    <img
+                        id="imagem-principal"
+                        class="detalhes-imagem"
+                        alt=""
+                        hidden>
+
+                    <div
+                        id="sem-imagens"
+                        class="cartao-sem-imagem detalhes-sem-imagem"
+                        hidden>
+                        Este anúncio ainda não possui fotos.
+                    </div>
+                </div>
+
+                <div
+                    id="miniaturas"
+                    class="detalhes-miniaturas"
+                    role="group"
+                    aria-label="Escolher foto">
+                </div>
+            </section>
+
+            <section class="detalhes-info">
+                <p id="detalhe-vagas" class="indicador-detalhe"></p>
+
+                <h1 id="detalhe-titulo"></h1>
+
+                <p id="detalhe-preco" class="detalhe-preco"></p>
+
+                <dl class="detalhes-lista">
+                    <div>
+                        <dt>Localização</dt>
+                        <dd id="detalhe-localizacao"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Gênero da república</dt>
+                        <dd id="detalhe-genero"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Moradores</dt>
+                        <dd id="detalhe-moradores"></dd>
+                    </div>
+
+                    <div>
+                        <dt>Comodidades</dt>
+                        <dd id="detalhe-comodidades"></dd>
+                    </div>
+                </dl>
+
+                <h2>Sobre a moradia</h2>
+
+                <p id="detalhe-descricao" class="detalhe-descricao"></p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="rodape">
+        LarEstudante — Plataforma de moradia estudantil
+    </footer>
+</body>
+</html>

@@ -9,6 +9,8 @@ from pydantic import (
     model_validator
 )
 
+from app.modules.imagens.schemas import ImagemResposta
+
 
 def normalizar_comodidades(valores: list[str]) -> list[str]:
     resultado = []
@@ -127,3 +129,4 @@ class RepublicaResposta(BaseModel):
     numero_moradores: int
     vagas_disponiveis: int
     comodidades: list[ComodidadeResposta]
+    imagens: list[ImagemResposta]
