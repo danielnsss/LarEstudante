@@ -1,22 +1,21 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#075E4C">
     <title>Feedback — LarEstudante</title>
 
     <link rel="stylesheet" href="./css/style.css?v=5">
     <link rel="stylesheet" href="./css/logo-larestudante.css?v=1">
+    <link rel="stylesheet" href="./css/feedback-premium.css?v=1">
     <link rel="icon" type="image/png" href="./img/favicon-larestudante.png">
 
-    <script type="module" src="./js/feedback.js"></script>
+    <script type="module" src="./js/feedback.js?v=2"></script>
     <script type="module" src="./js/navegacao.js"></script>
     <script type="module" src="./js/entrada-por-perfil.js?v=1"></script>
 </head>
-<body>
+<body class="pagina-feedback-v2">
     <header class="cabecalho">
         <div class="container barra-superior">
             <a class="marca" href="./">
@@ -25,103 +24,147 @@
             </a>
 
             <div class="acoes-topo">
-                <nav
-                    id="menu-usuario"
-                    class="menu-usuario"
-                    aria-label="Navegação principal">
-                </nav>
+                <nav id="menu-usuario" class="menu-usuario" aria-label="Navegação principal"></nav>
             </div>
         </div>
     </header>
 
-    <main class="container feedback-pagina">
-        <section class="feedback-apresentacao">
-            <p class="etiqueta">SUA OPINIÃO</p>
-
-            <h1>Feedback sobre a plataforma</h1>
-
-            <p>
-                Envie sugestões, elogios ou relatos de problemas
-                sobre o uso do LarEstudante.
-            </p>
+    <main class="container feedback-pagina feedback-premium">
+        <section class="fb-hero" aria-labelledby="titulo-feedback">
+            <div class="fb-hero-texto">
+                <p class="fb-sobretitulo"><span class="fb-ponto"></span> SUA VOZ FAZ A DIFERENÇA</p>
+                <h1 id="titulo-feedback">Vamos construir um <span>LarEstudante melhor.</span></h1>
+                <p class="fb-hero-descricao">Tem alguma ideia, elogio ou dificuldade para compartilhar? Conte para a gente. Sua opinião ajuda a melhorar a experiência de toda a comunidade.</p>
+                <div class="fb-hero-beneficios" aria-label="Sobre o feedback">
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Simples e rápido</span>
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 1 1-3.2-6.4M20 4v6h-6"/></svg> Seu histórico em um lugar</span>
+                </div>
+            </div>
+            <div class="fb-hero-arte" aria-hidden="true">
+                <div class="fb-arte-orbita"></div>
+                <svg class="fb-ilustracao" viewBox="0 0 360 265" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <circle cx="186" cy="135" r="108" fill="#CBE7D8" opacity=".65"/>
+                    <circle cx="280" cy="52" r="12" fill="#8DCCAE" opacity=".65"/>
+                    <circle cx="61" cy="186" r="9" fill="#5DBA97" opacity=".7"/>
+                    <rect x="56" y="62" width="232" height="157" rx="25" fill="#FFF" stroke="#D1EADD" stroke-width="2"/>
+                    <path d="M89 102H258M89 129H220M89 156H195" stroke="#D9EAE1" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M93 185H167" stroke="#A5D7BF" stroke-width="11" stroke-linecap="round"/>
+                    <rect x="205" y="128" width="118" height="89" rx="21" fill="#0C755D"/>
+                    <path d="M226 151H300M226 170H278" stroke="#A8E1CA" stroke-width="9" stroke-linecap="round"/>
+                    <path d="m231 208-8 19 31-10" fill="#0C755D"/>
+                    <circle cx="280" cy="63" r="37" fill="#E9B963"/>
+                    <path d="M280 88s-24-15-24-31c0-12 17-17 24-6 7-11 24-6 24 6 0 16-24 31-24 31Z" fill="#FFF"/>
+                    <path d="M63 219c-7 0-12-5-12-12s5-12 12-12" stroke="#2FA27D" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <div class="fb-hero-etiqueta">Sua opinião importa <span aria-hidden="true">✦</span></div>
+            </div>
         </section>
 
-        <section id="aviso-acesso" class="feedback-painel" hidden>
-            <h2>Entre para enviar feedback</h2>
-
+        <section id="aviso-acesso" class="fb-acesso" hidden aria-labelledby="titulo-acesso">
+            <div class="fb-acesso-icone" aria-hidden="true">🔐</div>
+            <h2 id="titulo-acesso">Entre para compartilhar sua opinião</h2>
             <p id="texto-acesso" role="status"></p>
-
-            <a class="gestao-link-login" href="./login.html">
-                Ir para o login
-            </a>
+            <a class="fb-botao fb-botao-primario" href="./login.html">Ir para o login <span aria-hidden="true">→</span></a>
         </section>
 
-        <div id="conteudo-feedback" class="feedback-layout" hidden>
-            <section class="feedback-painel">
-                <h2>Enviar feedback</h2>
+        <div id="conteudo-feedback" class="fb-layout" hidden>
+            <section class="fb-painel fb-painel-form" aria-labelledby="titulo-enviar">
+                <div class="fb-cabecalho-painel">
+                    <div class="fb-titulo-com-icone">
+                        <span class="fb-icone-painel" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="m13 5 6 6M4 20l4.5-1L19 8a2 2 0 0 0-3-3L5 16z"/></svg>
+                        </span>
+                        <div>
+                            <p class="fb-minirotulo">PARTICIPE</p>
+                            <h2 id="titulo-enviar">Enviar feedback</h2>
+                        </div>
+                    </div>
+                    <p>Escolha uma categoria e conte sua experiência.</p>
+                </div>
 
-                <form id="form-feedback" class="form-feedback">
-                    <div class="campo">
-                        <label for="categoria">Categoria</label>
+                <form id="form-feedback" class="fb-form" novalidate>
+                    <fieldset class="fb-categorias">
+                        <legend>Qual é o tipo de feedback? <span aria-hidden="true">*</span></legend>
+                        <input id="categoria" name="categoria" type="hidden" value="">
+                        <div class="fb-opcoes">
+                            <label class="fb-opcao" data-categoria="sugestao">
+                                <input type="radio" name="selecao-categoria" value="sugestao">
+                                <span class="fb-opcao-icone" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 14c-2-1.4-3.5-3-3.5-6a6.5 6.5 0 1 1 13 0c0 3-1.5 4.6-3.5 6l-.7 2h-4.6z"/></svg>
+                                </span>
+                                <span class="fb-opcao-nome">Sugestão</span>
+                                <span class="fb-opcao-detalhe">Uma ideia nova</span>
+                            </label>
+                            <label class="fb-opcao" data-categoria="elogio">
+                                <input type="radio" name="selecao-categoria" value="elogio">
+                                <span class="fb-opcao-icone" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                                </span>
+                                <span class="fb-opcao-nome">Elogio</span>
+                                <span class="fb-opcao-detalhe">Algo que gostou</span>
+                            </label>
+                            <label class="fb-opcao" data-categoria="problema">
+                                <input type="radio" name="selecao-categoria" value="problema">
+                                <span class="fb-opcao-icone" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2 18.3A1.8 1.8 0 0 0 3.6 21h16.8a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a1.95 1.95 0 0 0-3.4 0z"/></svg>
+                                </span>
+                                <span class="fb-opcao-nome">Problema</span>
+                                <span class="fb-opcao-detalhe">Algo a corrigir</span>
+                            </label>
+                        </div>
+                    </fieldset>
 
-                        <select id="categoria" name="categoria" required>
-                            <option value="">Selecione...</option>
-                            <option value="sugestao">Sugestão</option>
-                            <option value="problema">Problema</option>
-                            <option value="elogio">Elogio</option>
-                        </select>
+                    <div class="fb-campo-texto">
+                        <label for="mensagem">Conte sua experiência <span aria-hidden="true">*</span></label>
+                        <p id="orientacao-mensagem" class="fb-ajuda">Sua mensagem deve ter entre 10 e 1000 caracteres.</p>
+                        <textarea id="mensagem" name="mensagem" rows="6" minlength="10" maxlength="1000" placeholder="Escreva aqui sua sugestão, elogio ou dificuldade. Quanto mais detalhes, melhor!" aria-describedby="orientacao-mensagem contador-mensagem" required></textarea>
+                        <div class="fb-contagem">
+                            <progress id="progresso-mensagem" max="1000" value="0" aria-label="Caracteres utilizados"></progress>
+                            <small id="contador-mensagem" aria-live="off">0/1000 caracteres</small>
+                        </div>
                     </div>
 
-                    <div class="campo">
-                        <label for="mensagem">Mensagem</label>
-
-                        <textarea
-                            id="mensagem"
-                            name="mensagem"
-                            rows="6"
-                            minlength="10"
-                            maxlength="1000"
-                            placeholder="Conte o que você pensa (mínimo de 10 caracteres)"
-                            required></textarea>
-
-                        <small id="contador-mensagem" class="ajuda-campo">
-                            0/1000 caracteres
-                        </small>
-                    </div>
-
-                    <button
-                        type="submit"
-                        id="botao-enviar"
-                        class="botao-primario">
-                        Enviar feedback
+                    <button type="submit" id="botao-enviar" class="fb-botao fb-botao-primario">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"/></svg>
+                        <span id="rotulo-botao-enviar">Enviar feedback</span>
                     </button>
+                    <p id="mensagem-feedback" class="fb-retorno mensagem-form" role="status" aria-live="polite"></p>
                 </form>
-
-                <p
-                    id="mensagem-feedback"
-                    class="mensagem-form"
-                    role="status"
-                    aria-live="polite"></p>
+                <p class="fb-privacidade"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Suas contribuições ficam disponíveis no seu histórico.</p>
             </section>
 
-            <section class="feedback-painel">
-                <h2>Meus feedbacks</h2>
-
-                <p
-                    id="estado-lista"
-                    class="mensagem"
-                    role="status"
-                    aria-live="polite">
-                    Carregando seus feedbacks...
-                </p>
-
-                <div id="lista-feedbacks" class="feedback-lista"></div>
+            <section class="fb-painel fb-painel-historico" aria-labelledby="titulo-historico">
+                <div class="fb-historico-topo">
+                    <div class="fb-titulo-com-icone">
+                        <span class="fb-icone-painel" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                        </span>
+                        <div>
+                            <p class="fb-minirotulo">SUAS CONTRIBUIÇÕES</p>
+                            <h2 id="titulo-historico">Meus feedbacks</h2>
+                        </div>
+                    </div>
+                    <button id="atualizar-feedbacks" type="button" class="fb-atualizar" aria-label="Atualizar feedbacks" title="Atualizar feedbacks">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5M4 13a8 8 0 0 0 14 5l2-2m0 5v-5h-5"/></svg>
+                    </button>
+                </div>
+                <div class="fb-registros-barra">
+                    <span id="total-feedbacks" class="fb-total">Seus registros</span>
+                    <span class="fb-registros-legenda">Histórico pessoal</span>
+                </div>
+                <p id="estado-lista" class="fb-estado-lista" role="status" aria-live="polite">Carregando seus feedbacks...</p>
+                <div id="feedback-vazio" class="fb-vazio" hidden>
+                    <span class="fb-vazio-ilustracao" aria-hidden="true">
+                        <svg viewBox="0 0 64 64"><path d="M12 13h40a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H26l-12 9v-9h-2a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6z"/><path d="M20 28h24M20 38h16"/></svg>
+                    </span>
+                    <h3>Seu histórico começa aqui</h3>
+                    <p>Depois que você enviar seu primeiro feedback, ele aparecerá nesta área.</p>
+                </div>
+                <div id="lista-feedbacks" class="fb-lista" aria-live="off"></div>
             </section>
         </div>
     </main>
 
-    <footer class="rodape">
-        LarEstudante — Plataforma de moradia estudantil
-    </footer>
+    <footer class="rodape">LarEstudante — Plataforma de moradia estudantil</footer>
 </body>
 </html>

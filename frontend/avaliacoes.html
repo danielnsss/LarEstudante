@@ -3,73 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#075e4c">
     <title>Avaliações — LarEstudante</title>
-    <link rel="stylesheet" href="./css/style.css?v=4">
-    <script type="module" src="./js/navegacao.js"></script>
-    <script type="module" src="./js/avaliacoes.js"></script>
-    <link rel="stylesheet" href="./css/avaliacoes.css">
+
+    <link rel="stylesheet" href="./css/style.css?v=5">
+    <link rel="stylesheet" href="./css/avaliacoes.css?v=2">
     <link rel="stylesheet" href="./css/logo-larestudante.css?v=1">
     <link rel="icon" type="image/png" href="./img/favicon-larestudante.png">
+
+    <script type="module" src="./js/navegacao.js"></script>
+    <script type="module" src="./js/avaliacoes.js?v=2"></script>
     <script type="module" src="./js/entrada-por-perfil.js?v=1"></script>
 </head>
 <body>
     <header class="cabecalho">
         <div class="container barra-superior">
-            <a class="marca" href="./">Lar<span>Estudante</span></a>
+            <a class="marca" href="./" aria-label="LarEstudante — página principal">
+                <span class="marca-icone" aria-hidden="true">⌂</span>
+                Lar<span>Estudante</span>
+            </a>
             <div class="acoes-topo">
-                <a class="link-inicio" href="./">Início</a>
-                <nav id="menu-usuario" class="menu-usuario" aria-label="Menu do usuário"></nav>
+                <nav id="menu-usuario" class="menu-usuario" aria-label="Navegação principal"></nav>
             </div>
         </div>
     </header>
 
-    <main class="container gestao-pagina">
-        <h1>Avaliações</h1>
-        <p id="sessao" role="status">Consultando seu perfil…</p>
-        <a id="entrar" href="./login.html" hidden>Entrar na minha conta</a>
+    <main class="container av-pagina">
+        <section class="av-hero" aria-labelledby="av-titulo-principal">
+            <div class="av-hero-copy">
+                <p class="av-sobretitulo"><span class="av-ponto"></span> CONEXÕES QUE MERECEM CONFIANÇA</p>
+                <h1 id="av-titulo-principal">Sua experiência <span>faz a diferença.</span></h1>
+                <p class="av-hero-descricao">Compartilhe avaliações e conheça as experiências de quem faz parte do LarEstudante.</p>
+                <p id="sessao" class="av-perfil" role="status">Consultando seu perfil…</p>
+                <a id="entrar" class="av-link-login" href="./login.html" hidden>Entrar na minha conta</a>
+            </div>
+            <div class="av-hero-arte" aria-hidden="true">
+                <div class="av-arte-halo"></div>
+                <div class="av-arte-cartao av-arte-cartao-fundo"></div>
+                <div class="av-arte-cartao av-arte-cartao-frente">
+                    <div class="av-arte-icone">✦</div>
+                    <div class="av-arte-estrelas">★★★★★</div>
+                    <div class="av-arte-linha"></div>
+                    <div class="av-arte-linha av-arte-linha-curta"></div>
+                </div>
+                <span class="av-arte-selo">✓</span>
+            </div>
+        </section>
 
         <div id="conteudo" hidden>
-            <section class="gestao-painel">
-                <h2>Escrever avaliação</h2>
-                <form id="form-avaliacao" class="form-gestao">
-                    <div class="campo">
-                        <label for="destinatario">Quem você quer avaliar?</label>
-                        <select id="destinatario" required>
-                            <option value="">Carregando nomes…</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <fieldset id="avaliacao-estrelas" class="av-estrelas">
-                            <legend>Qual é a sua nota?</legend>
-                            <div class="av-opcoes">
-                                <label><input type="radio" name="nota" value="1" required aria-label="1 estrela"><span aria-hidden="true">★</span></label>
-                                <label><input type="radio" name="nota" value="2" aria-label="2 estrelas"><span aria-hidden="true">★</span></label>
-                                <label><input type="radio" name="nota" value="3" aria-label="3 estrelas"><span aria-hidden="true">★</span></label>
-                                <label><input type="radio" name="nota" value="4" aria-label="4 estrelas"><span aria-hidden="true">★</span></label>
-                                <label><input type="radio" name="nota" value="5" aria-label="5 estrelas"><span aria-hidden="true">★</span></label>
-                            </div>
-                            <span id="nota-descricao">Escolha de 1 a 5 estrelas</span>
-                        </fieldset>
-                    </div>
-                    <div class="campo">
-                        <label for="comentario">Comentário</label>
-                        <textarea id="comentario" rows="3" required></textarea>
-                    </div>
-                    <button id="enviar" type="submit">Enviar avaliação</button>
-                </form>
-                <p id="mensagem" role="status"></p>
+            <section class="av-indicadores" aria-label="Resumo das minhas avaliações">
+                <div class="av-indicador">
+                    <span class="av-indicador-icone" aria-hidden="true">★</span>
+                    <div><strong id="av-media-recebidas">—</strong><span>Média recebida</span></div>
+                </div>
+                <div class="av-indicador">
+                    <span class="av-indicador-icone" aria-hidden="true">↙</span>
+                    <div><strong id="av-total-recebidas">0</strong><span>Avaliações recebidas</span></div>
+                </div>
+                <div class="av-indicador">
+                    <span class="av-indicador-icone" aria-hidden="true">↗</span>
+                    <div><strong id="av-total-feitas">0</strong><span>Avaliações enviadas</span></div>
+                </div>
             </section>
 
-            <section class="gestao-painel">
-                <h2>Avaliações que escrevi</h2>
-                <ul id="feitas"></ul>
-            </section>
-            <section class="gestao-painel">
-                <h2>Avaliações que recebi</h2>
-                <ul id="recebidas"></ul>
-            </section>
-            <p id="estado-listas" role="status"></p>
+            <div class="av-layout">
+                <section class="av-painel av-painel-formulario" aria-labelledby="av-form-titulo">
+                    <div class="av-titulo-painel">
+                        <span class="av-icon-quadrado" aria-hidden="true">✎</span>
+                        <div>
+                            <p class="av-microtitulo">COMPARTILHE SUA EXPERIÊNCIA</p>
+                            <h2 id="av-form-titulo">Nova avaliação</h2>
+                        </div>
+                    </div>
+                    <p class="av-subtexto">Sua opinião ajuda a fortalecer a confiança entre estudantes e locadores.</p>
+
+                    <form id="form-avaliacao" class="av-formulario">
+                        <div class="av-campo">
+                            <label for="destinatario">Quem você deseja avaliar?</label>
+                            <select id="destinatario" required>
+                                <option value="">Carregando pessoas…</option>
+                            </select>
+                            <small id="av-ajuda-destinatario" class="av-ajuda">Selecione alguém disponível para avaliação.</small>
+                        </div>
+
+                        <fieldset id="avaliacao-estrelas" class="av-estrelas">
+                            <legend>Como foi sua experiência?</legend>
+                            <div class="av-opcoes" role="group" aria-label="Nota de 1 a 5 estrelas">
+                                <label><input type="radio" name="nota" value="1" required aria-label="1 estrela"><span aria-hidden="true">☆</span></label>
+                                <label><input type="radio" name="nota" value="2" aria-label="2 estrelas"><span aria-hidden="true">☆</span></label>
+                                <label><input type="radio" name="nota" value="3" aria-label="3 estrelas"><span aria-hidden="true">☆</span></label>
+                                <label><input type="radio" name="nota" value="4" aria-label="4 estrelas"><span aria-hidden="true">☆</span></label>
+                                <label><input type="radio" name="nota" value="5" aria-label="5 estrelas"><span aria-hidden="true">☆</span></label>
+                            </div>
+                            <span id="nota-descricao" class="av-ajuda" aria-live="polite">Selecione uma nota de 1 a 5 estrelas</span>
+                        </fieldset>
+
+                        <div class="av-campo">
+                            <label for="comentario">Conte como foi sua experiência</label>
+                            <textarea id="comentario" rows="5" required placeholder="O que foi positivo? Como foi a comunicação? Compartilhe sua experiência..."></textarea>
+                            <small class="av-ajuda">Escreva com respeito e seja objetivo. Sua avaliação ficará registrada na plataforma.</small>
+                        </div>
+
+                        <button id="enviar" type="submit" class="av-botao-enviar">
+                            <span aria-hidden="true">➤</span> Publicar avaliação
+                        </button>
+                        <p id="mensagem" class="av-retorno" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="av-painel av-painel-historico" aria-labelledby="av-historico-titulo">
+                    <div class="av-historico-topo">
+                        <div>
+                            <p class="av-microtitulo">SEU HISTÓRICO</p>
+                            <h2 id="av-historico-titulo">Minhas avaliações</h2>
+                        </div>
+                        <button id="atualizar-avaliacoes" class="av-botao-atualizar" type="button" title="Atualizar avaliações" aria-label="Atualizar avaliações">↻ <span>Atualizar</span></button>
+                    </div>
+
+                    <div class="av-abas" role="tablist" aria-label="Tipo de avaliação">
+                        <button type="button" class="av-aba" id="av-aba-recebidas" role="tab" aria-controls="av-painel-recebidas" aria-selected="true" tabindex="0" data-alvo="recebidas">Recebidas <span id="av-contagem-recebidas" class="av-aba-numero">0</span></button>
+                        <button type="button" class="av-aba" id="av-aba-feitas" role="tab" aria-controls="av-painel-feitas" aria-selected="false" tabindex="-1" data-alvo="feitas">Enviadas <span id="av-contagem-feitas" class="av-aba-numero">0</span></button>
+                    </div>
+
+                    <div id="av-painel-recebidas" role="tabpanel" aria-labelledby="av-aba-recebidas" tabindex="0">
+                        <ul id="recebidas" class="av-lista"></ul>
+                    </div>
+                    <div id="av-painel-feitas" role="tabpanel" aria-labelledby="av-aba-feitas" tabindex="0" hidden>
+                        <ul id="feitas" class="av-lista"></ul>
+                    </div>
+                    <p id="estado-listas" class="av-retorno" role="status" aria-live="polite"></p>
+                </section>
+            </div>
         </div>
     </main>
+
+    <footer class="rodape av-rodape">LarEstudante — Plataforma de moradia estudantil</footer>
 </body>
 </html>
