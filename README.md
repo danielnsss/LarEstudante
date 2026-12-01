@@ -1,57 +1,61 @@
 # LarEstudante
 
-## 1. Sobre o projeto
+O **LarEstudante** é uma plataforma web para busca e divulgação de moradias estudantis. Permite consultar e filtrar anúncios, gerenciar repúblicas, trocar mensagens, registrar avaliações e enviar feedbacks.
 
-O **LarEstudante** é uma plataforma web para facilitar a busca por vagas em repúblicas estudantis. Visitantes podem consultar anúncios e aplicar filtros; locadores cadastrados podem criar, editar e excluir seus próprios anúncios.
+Projeto da disciplina de **Engenharia de Software II**, do curso de Sistemas de Informação da **UFPI — Campus de Picos (2026)**.
 
-Projeto desenvolvido na disciplina de **Engenharia de Software II**, do curso de Sistemas de Informação da **UFPI**.
+## Tecnologias
 
-## 2. Tecnologias utilizadas
-
-- **Backend:** Python 3.12, FastAPI e Pydantic.
-- **Banco de dados:** PostgreSQL 17, SQLAlchemy e Alembic.
+- **Backend:** Python e FastAPI.
+- **Banco de dados:** PostgreSQL, SQLAlchemy e Alembic.
 - **Frontend:** HTML, CSS e JavaScript.
-- **Autenticação:** JWT.
-- **Execução:** Docker e Docker Compose.
+- **Ambiente:** Docker e Docker Compose.
 
-## 3. Como executar
+## Como executar
 
-**Pré-requisitos:** Docker Desktop com Docker Compose em funcionamento e porta **8000** disponível.
+**Pré-requisitos:** Docker Desktop em execução e Git instalado para baixar o código. Abra o PowerShell.
 
-Abra o **PowerShell** na pasta do projeto (onde está o arquivo `compose.yaml`) e execute:
-
-1. Crie o arquivo de configuração local:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-2. Edite o arquivo `.env` e substitua os valores de exemplo de `POSTGRES_PASSWORD` e `JWT_SECRET` por valores seguros. **Não envie esse arquivo ao GitHub.**
-
-3. Construa e inicie os contêineres:
-
-   ```powershell
-   docker compose up -d --build
-   ```
-
-4. Crie ou atualize as tabelas do banco de dados:
-
-   ```powershell
-   docker compose exec api alembic upgrade head
-   ```
-
-Para interromper os serviços sem excluir os dados armazenados:
+**1. Baixe o projeto e entre na pasta:**
 
 ```powershell
-docker compose down
+git clone https://github.com/danielnsss/LarEstudante.git
+cd LarEstudante
 ```
 
-## 4. Como acessar
+Se já tiver o projeto baixado, apenas abra o PowerShell na pasta `LarEstudante` e siga para a próxima etapa.
 
-Após iniciar os serviços, abra no navegador:
+**2. Configure as variáveis de ambiente:**
 
-- **Aplicação web:** http://localhost:8000/web/
-- **Explorar repúblicas:** http://localhost:8000/web/explorar.html
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+No arquivo `.env`, defina valores seguros para `POSTGRES_PASSWORD` e `JWT_SECRET`. Não publique esse arquivo no GitHub.
+
+**3. Inicie o sistema (porta padrão 8000):**
+
+```powershell
+docker compose up -d --build
+docker compose exec api alembic upgrade head
+```
+
+**Se a porta 8000 estiver ocupada**, use a alternativa que publica a API na porta **8013**:
+
+```powershell
+docker compose up -d db
+docker compose build api
+docker compose run --rm api alembic upgrade head
+docker compose run -d -p 127.0.0.1:8013:8000 api
+```
+
+Execute apenas uma das opções. Para preservar os dados do banco, **não utilize `docker compose down -v`**.
+
+## Como acessar
+
+- **Plataforma:** http://localhost:8000/web/
 - **Documentação da API (Swagger):** http://localhost:8000/docs
 
-A consulta de anúncios é pública. Para cadastrar e gerenciar repúblicas, crie uma conta com o perfil **locador** e faça login.
+Se utilizar a porta **8013**, substitua `8000` por `8013` nos endereços acima.
+
+**Repositório:** https://github.com/danielnsss/LarEstudante
